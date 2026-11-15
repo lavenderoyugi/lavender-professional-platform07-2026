@@ -1,10 +1,21 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
-
 export async function POST(request: Request) {
+  const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
+
+  if (!stripeSecretKey) {
+    console.error("Stripe checkout is not configured: STRIPE_SECRET_KEY is missing.");
+    return NextResponse.json(
+      { error: "Checkout is temporarily unavailable." },
+      { status: 503 }
+    );
+  }
+
   try {
+    // Initialize Stripe only when a checkout request is made.
+    // This prevents Next.js from requiring the secret during build-time route evaluation.
+    const stripe = new Stripe(stripeSecretKey);
     const body = await request.json();
 
     const { items, deliveryMethod } = body;
@@ -35,26 +46,18 @@ export async function POST(request: Request) {
     const origin = new URL(request.url).origin;
 
     const session = await stripe.checkout.sessions.create({
-  mode: "payment",
-
-  line_items: lineItems,
-
-  metadata: {
-    delivery_method: deliveryMethod || "Not specified",
-  },
-
+      mode: "payment",
+      line_items: lineItems,
+      metadata: {
+        delivery_method: deliveryMethod || "Not specified",
+      },
       billing_address_collection: "required",
-
       shipping_address_collection: {
         allowed_countries: ["FR"],
       },
-
       success_url: `${origin}/en/order-success?session_id={CHECKOUT_SESSION_ID}`,
-
       cancel_url: `${origin}/en/cart`,
-
       submit_type: "pay",
-
       customer_creation: "always",
     });
 
