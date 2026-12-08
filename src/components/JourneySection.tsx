@@ -25,43 +25,43 @@ const categoryOrder: CategoryKey[] = [
 
 const categoryInfo: Record<
   CategoryKey,
-  { number: string; titleKey: string; subtitleKey: string; shortDescription: string }
+  { number: string; titleKey: string; subtitleKey: string; descriptionKey: string }
 > = {
   work: {
     number: "01",
     titleKey: "workTitle",
     subtitleKey: "workSubtitle",
-    shortDescription: "Career history, responsibilities and professional achievements",
+    descriptionKey: "categoryWorkDescription",
   },
   education: {
     number: "02",
     titleKey: "educationTitle",
     subtitleKey: "educationSubtitle",
-    shortDescription: "Qualifications, training and continued learning",
+    descriptionKey: "categoryEducationDescription",
   },
   entrepreneurship: {
     number: "03",
     titleKey: "entrepreneurshipTitle",
     subtitleKey: "entrepreneurshipSubtitle",
-    shortDescription: "Businesses founded, managed and developed",
+    descriptionKey: "categoryEntrepreneurshipDescription",
   },
   personal: {
     number: "04",
     titleKey: "personalTitle",
     subtitleKey: "personalSubtitle",
-    shortDescription: "Independent projects and professional initiatives",
+    descriptionKey: "categoryPersonalDescription",
   },
   volunteer: {
     number: "05",
     titleKey: "volunteerTitle",
     subtitleKey: "volunteerSubtitle",
-    shortDescription: "Digital inclusion and community contribution",
+    descriptionKey: "categoryVolunteerDescription",
   },
   life: {
     number: "06",
     titleKey: "lifeTitle",
     subtitleKey: "lifeSubtitle",
-    shortDescription: "Personal milestones and important transitions",
+    descriptionKey: "categoryLifeDescription",
   },
 };
 
@@ -192,10 +192,10 @@ export default function JourneySection() {
           <div>
             <div className="mb-6 flex flex-col items-center gap-2 text-center">
               <p className="text-xs font-bold uppercase tracking-[0.25em] text-violet-400">
-                Explore by category
+                {t("exploreLabel")}
               </p>
               <p className="max-w-2xl text-sm leading-6 text-zinc-400">
-                Choose the part of my journey you would like to explore.
+                {t("exploreDescription")}
               </p>
             </div>
 
@@ -228,14 +228,14 @@ export default function JourneySection() {
                       {t(info.titleKey)}
                     </h3>
                     <p className="mt-2 max-w-xl text-sm leading-6 text-zinc-400">
-                      {info.shortDescription}
+                      {t(info.descriptionKey)}
                     </p>
                     <div className="mt-auto flex w-full items-center justify-between pt-5">
                       <span className="text-xs font-medium text-zinc-500">
-                        {jobs.length} {jobs.length === 1 ? "entry" : "entries"}
+                        {jobs.length} {jobs.length === 1 ? t("entrySingular") : t("entryPlural")}
                       </span>
                       <span className="text-sm font-semibold text-violet-300 transition group-hover:translate-x-1">
-                        Explore category <span aria-hidden="true">→</span>
+                        {t("exploreCategory")} <span aria-hidden="true">→</span>
                       </span>
                     </div>
                   </button>
@@ -249,7 +249,7 @@ export default function JourneySection() {
                 onClick={() => navigateTo("all")}
                 className="inline-flex items-center gap-2 rounded-full border border-violet-400/50 bg-violet-600/15 px-6 py-3 text-sm font-semibold text-violet-200 transition hover:border-violet-300 hover:bg-violet-600/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
               >
-                View All Journey
+                {t("viewAllJourney")}
                 <span aria-hidden="true">→</span>
               </button>
             </div>
@@ -263,10 +263,10 @@ export default function JourneySection() {
                 className="inline-flex items-center gap-2 text-sm font-semibold text-violet-300 transition hover:text-violet-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
               >
                 <span aria-hidden="true">←</span>
-                Back to categories
+                {t("backToCategories")}
               </button>
               <p className="text-xs font-medium uppercase tracking-[0.2em] text-zinc-500">
-                {view === "all" ? "Complete journey" : "Selected category"}
+                {view === "all" ? t("completeJourney") : t("selectedCategory")}
               </p>
             </div>
 
