@@ -31,7 +31,22 @@
     "backToJourney": "Zurück zum Werdegang",
     "filterPersonal": "Persönliches Projekt / Aufbauaktivität",
     "personalTitle": "Persönliche Projekte",
-    "personalSubtitle": "Projekte zum Testen von Ideen, Entwickeln praktischer Werkzeuge und Lernen vor einer möglichen formalen Unternehmensgründung."
+    "personalSubtitle": "Projekte zum Testen von Ideen, Entwickeln praktischer Werkzeuge und Lernen vor einer möglichen formalen Unternehmensgründung.",
+    "exploreLabel": "NACH KATEGORIEN ENTDECKEN",
+    "exploreDescription": "Wählen Sie den Bereich meines Werdegangs aus, den Sie näher kennenlernen möchten.",
+    "categoryWorkDescription": "Beruflicher Werdegang, Verantwortungsbereiche und Erfolge",
+    "categoryEducationDescription": "Abschlüsse, Weiterbildungen und kontinuierliches Lernen",
+    "categoryEntrepreneurshipDescription": "Gegründete, geführte und weiterentwickelte Unternehmen",
+    "categoryPersonalDescription": "Eigenständige Projekte und berufliche Initiativen",
+    "categoryVolunteerDescription": "Digitale Teilhabe und gesellschaftliches Engagement",
+    "categoryLifeDescription": "Persönliche Meilensteine und wichtige Veränderungen",
+    "entrySingular": "Eintrag",
+    "entryPlural": "Einträge",
+    "exploreCategory": "Kategorie entdecken",
+    "viewAllJourney": "Gesamten Werdegang ansehen",
+    "completeJourney": "Vollständiger Werdegang",
+    "selectedCategory": "Ausgewählte Kategorie",
+    "backToCategories": "Zurück zu den Kategorien"
   },
   "navigation": {
     "home": "Startseite",
