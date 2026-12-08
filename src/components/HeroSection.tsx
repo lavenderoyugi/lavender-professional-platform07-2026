@@ -26,7 +26,7 @@ export default function HeroSection() {
       <div className="absolute -top-40 right-0 h-96 w-96 rounded-full bg-violet-700/20 blur-[120px]" />
       <div className="absolute bottom-0 left-0 h-80 w-80 rounded-full bg-violet-500/10 blur-[100px]" />
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 py-14 md:grid-cols-2 md:gap-16 lg:px-10 lg:py-16">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-6 py-10 md:grid-cols-2 md:gap-10 lg:px-10 lg:py-12">
         <div>
           <p className="mb-4 text-sm font-semibold uppercase tracking-[0.42em] text-violet-400">
             {t("welcome")}
@@ -92,7 +92,7 @@ export default function HeroSection() {
         </div>
 
         <div className="flex justify-center md:justify-end">
-          <div className="relative">
+          <div className="relative w-full max-w-[420px]">
             <div className="absolute inset-0 rounded-[40px] bg-violet-500 blur-3xl opacity-20" />
             <div className="relative overflow-hidden rounded-[40px] border border-violet-500/20 bg-zinc-900 shadow-2xl">
               <Image
@@ -101,7 +101,7 @@ export default function HeroSection() {
                 width={520}
                 height={650}
                 priority
-                className="object-cover"
+                className="h-auto w-full object-cover"
               />
             </div>
           </div>
