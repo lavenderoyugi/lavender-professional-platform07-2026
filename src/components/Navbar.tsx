@@ -12,15 +12,15 @@ export default function Navbar() {
 
   return (
     <nav className="sticky top-0 z-50 border-b border-white/10 bg-black/80 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3.5">
 
         {/* Logo */}
         <div>
-          <h1 className="text-2xl font-bold text-violet-400">
+          <h1 className="text-xl font-bold text-violet-400">
             Lavender Oyugi
           </h1>
 
-          <p className="mt-1 text-xs uppercase tracking-[0.35em] text-gray-400">
+          <p className="mt-0.5 text-[10px] uppercase tracking-[0.35em] text-gray-400">
             {t("tagline")}
           </p>
         </div>
