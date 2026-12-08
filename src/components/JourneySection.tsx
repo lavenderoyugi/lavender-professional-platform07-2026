@@ -15,12 +15,12 @@ type FilterKey =
   | "life";
 
 const categoryInfo = {
-  work: { icon: "💼", titleKey: "workTitle", subtitleKey: "workSubtitle" },
-  education: { icon: "🎓", titleKey: "educationTitle", subtitleKey: "educationSubtitle" },
-  entrepreneurship: { icon: "🚀", titleKey: "entrepreneurshipTitle", subtitleKey: "entrepreneurshipSubtitle" },
-  personal: { icon: "🧩", titleKey: "personalTitle", subtitleKey: "personalSubtitle" },
-  volunteer: { icon: "🤝", titleKey: "volunteerTitle", subtitleKey: "volunteerSubtitle" },
-  life: { icon: "❤️", titleKey: "lifeTitle", subtitleKey: "lifeSubtitle" },
+  work: { number: "01", titleKey: "workTitle", subtitleKey: "workSubtitle" },
+  education: { number: "02", titleKey: "educationTitle", subtitleKey: "educationSubtitle" },
+  entrepreneurship: { number: "03", titleKey: "entrepreneurshipTitle", subtitleKey: "entrepreneurshipSubtitle" },
+  personal: { number: "04", titleKey: "personalTitle", subtitleKey: "personalSubtitle" },
+  volunteer: { number: "05", titleKey: "volunteerTitle", subtitleKey: "volunteerSubtitle" },
+  life: { number: "06", titleKey: "lifeTitle", subtitleKey: "lifeSubtitle" },
 } as const;
 
 function getFilterCategory(
@@ -130,23 +130,23 @@ export default function JourneySection() {
   ];
 
   return (
-    <section id="journey" className="bg-black px-6 py-24 text-white md:px-12 lg:px-24">
+    <section id="journey" className="bg-black px-6 py-20 text-white md:px-12 md:py-24 lg:px-24">
       <div className="mx-auto max-w-6xl">
-        <div className="mb-16 text-center">
+        <div className="mb-12 text-center md:mb-14">
           <p className="text-sm font-semibold uppercase tracking-[0.35em] text-violet-400">
             {t("label")}
           </p>
           <h2 className="mt-4 text-5xl font-extrabold tracking-tight md:text-6xl">
             {t("heading")}
           </h2>
-          <p className="mx-auto mt-8 max-w-3xl text-lg leading-8 text-zinc-400">
+          <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-zinc-400">
             {t.rich("intro", { date: (chunks) => <strong>{chunks}</strong> })}
           </p>
         </div>
 
         <nav
           aria-label={t("filterLabel")}
-          className="mb-16 flex flex-wrap justify-center gap-3"
+          className="mb-12 flex flex-wrap justify-center gap-3 md:mb-14"
         >
           {filters.map((item) => {
             const active = selectedCategory === item.key;
@@ -170,7 +170,7 @@ export default function JourneySection() {
           })}
         </nav>
 
-        <div className="space-y-28">
+        <div className="space-y-12 md:space-y-14">
           {filteredCareer.map((job, index) => {
             const filterCategory = getFilterCategory(job.category, job.id);
             const info = categoryInfo[filterCategory];
@@ -192,15 +192,22 @@ export default function JourneySection() {
                 className="relative"
               >
                 {showCategoryHeading && (
-                  <div className="mb-6">
-                    <span className="text-4xl">{info.icon}</span>
-                    <h2 className="mt-3 text-3xl font-extrabold tracking-tight">
-                      {t(info.titleKey)}
-                    </h2>
-                    <p className="mt-3 max-w-3xl text-base leading-7 text-zinc-400">
-                      {t(info.subtitleKey)}
-                    </p>
-                    <div className="mt-5 h-1 w-20 rounded-full bg-gradient-to-r from-violet-500 to-purple-300" />
+                  <div className="mb-5 flex items-start gap-4 md:mb-6">
+                    <span
+                      aria-hidden="true"
+                      className="mt-1 h-10 w-1 shrink-0 rounded-full bg-gradient-to-b from-violet-400 to-violet-700"
+                    />
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold uppercase tracking-[0.28em] text-violet-400">
+                        {info.number}
+                      </p>
+                      <h2 className="mt-1 text-3xl font-extrabold tracking-tight text-white md:text-4xl">
+                        {t(info.titleKey)}
+                      </h2>
+                      <p className="mt-2 max-w-3xl text-sm leading-6 text-zinc-400 md:text-base md:leading-7">
+                        {t(info.subtitleKey)}
+                      </p>
+                    </div>
                   </div>
                 )}
                 <CareerCard {...job} defaultOpen={job.id === 15 || job.id === 16} />
@@ -209,32 +216,32 @@ export default function JourneySection() {
           })}
         </div>
 
-        <div className="mt-20">
-                  <nav
-          aria-label={t("filterLabel")}
-          className="flex flex-wrap justify-center gap-3 border-t border-zinc-900 pt-10"
-        >
-          {filters.map((item) => {
-            const active = selectedCategory === item.key;
+        <div className="mt-16">
+          <nav
+            aria-label={t("filterLabel")}
+            className="flex flex-wrap justify-center gap-3 border-t border-zinc-900 pt-8"
+          >
+            {filters.map((item) => {
+              const active = selectedCategory === item.key;
 
-            return (
-              <button
-                key={item.key}
-                type="button"
-                onClick={() => selectCategory(item.key)}
-                aria-pressed={active}
-                className={[
-                  "rounded-full border px-4 py-2 text-sm font-medium transition",
-                  active
-                    ? "border-violet-400 bg-violet-600/20 text-violet-200"
-                    : "border-zinc-700 bg-zinc-900/70 text-zinc-200 hover:border-violet-400 hover:text-violet-300",
-                ].join(" ")}
-              >
-                {item.label}
-              </button>
-            );
-          })}
-        </nav>
+              return (
+                <button
+                  key={item.key}
+                  type="button"
+                  onClick={() => selectCategory(item.key)}
+                  aria-pressed={active}
+                  className={[
+                    "rounded-full border px-4 py-2 text-sm font-medium transition",
+                    active
+                      ? "border-violet-400 bg-violet-600/20 text-violet-200"
+                      : "border-zinc-700 bg-zinc-900/70 text-zinc-200 hover:border-violet-400 hover:text-violet-300",
+                  ].join(" ")}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </nav>
         </div>
 
         <div className="mt-8 flex justify-center">
