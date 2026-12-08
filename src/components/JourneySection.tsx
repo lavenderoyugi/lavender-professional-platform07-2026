@@ -90,12 +90,12 @@ export default function JourneySection() {
   const categoryJobs = (category: CategoryKey) => categoryCards.find(item => item.category === category)?.jobs ?? [];
 
   return (
-    <section id="journey" className="bg-black px-6 py-12 text-white md:px-12 md:py-16 lg:px-24">
+    <section id="journey" className="bg-black px-6 py-9 text-white md:px-12 md:py-12 lg:px-24">
       <div className="mx-auto max-w-7xl">
-        <div className="mb-8 max-w-3xl">
+        <div className="mb-6 max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-violet-400 md:text-sm">{t("label")}</p>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight md:text-5xl">{t("heading")}</h2>
-          <p className="mt-3 text-base leading-7 text-zinc-400 md:text-lg">
+          <h2 className="mt-2 text-3xl font-extrabold tracking-tight md:text-5xl">{t("heading")}</h2>
+          <p className="mt-2 text-base leading-7 text-zinc-400 md:text-lg">
             {t.rich("intro", { date: chunks => <strong>{chunks}</strong> })}
           </p>
         </div>
@@ -112,18 +112,18 @@ export default function JourneySection() {
               </button>
             </div>
 
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
               {primaryCategories.map(category => {
                 const info = categoryInfo[category];
                 const jobs = categoryJobs(category);
                 return (
-                  <details key={category} className="group rounded-xl border border-violet-500/25 bg-zinc-900/70 open:border-violet-400/60 open:bg-zinc-900">
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl p-4 transition hover:bg-white/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-violet-400 md:p-5 [&::-webkit-details-marker]:hidden">
+                  <details key={category} className="group rounded-xl border border-violet-500/25 bg-zinc-900/70 transition-colors open:border-violet-400/60 open:bg-zinc-900">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl p-3.5 transition hover:bg-white/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-violet-400 md:p-5 [&::-webkit-details-marker]:hidden">
                       <span className="min-w-0">
                         <span className="block text-[11px] font-bold tracking-[0.22em] text-violet-400">{info.number}</span>
-                        <span className="mt-1 block text-lg font-bold text-white md:text-xl">{t(info.titleKey)}</span>
+                        <span className="mt-1 block text-base font-bold text-white md:text-lg">{t(info.titleKey)}</span>
                         <span className="mt-1 block text-sm text-zinc-400">{t(info.descriptionKey)}</span>
-                        <span className="mt-2 block text-xs text-zinc-500">
+                        <span className="mt-1.5 block text-xs text-zinc-500">
                           {jobs.length} {jobs.length === 1 ? t("entrySingular") : t("entryPlural")}
                         </span>
                       </span>
@@ -133,7 +133,7 @@ export default function JourneySection() {
                         </svg>
                       </span>
                     </summary>
-                    <div className="space-y-3 border-t border-white/10 p-3 md:p-4">
+                    <div className="space-y-2.5 border-t border-white/10 p-3">
                       {jobs.map(job => <CareerCard key={job.id} {...job} />)}
                     </div>
                   </details>
@@ -141,7 +141,7 @@ export default function JourneySection() {
               })}
             </div>
 
-            <div className="mt-7">
+            <div className="mt-5">
               <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-zinc-500">{t("moreCategoriesLabel")}</p>
               <div className="flex flex-wrap gap-2">
                 {secondaryCategories.map(category => {
