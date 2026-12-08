@@ -101,7 +101,7 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="bg-zinc-950 px-6 py-24 text-white md:px-12 lg:px-24"
+      className="bg-zinc-950 px-6 py-14 text-white md:px-12 md:py-16 lg:px-24"
     >
       <div className="mx-auto max-w-6xl">
 
@@ -110,38 +110,38 @@ export default function ContactSection() {
             {t("label")}
           </p>
 
-          <h2 className="mt-4 text-5xl font-extrabold tracking-tight md:text-6xl">
+          <h2 className="mt-3 text-4xl font-extrabold tracking-tight md:text-5xl">
             {t("heading")}
           </h2>
 
-          <p className="mx-auto mt-8 max-w-3xl text-lg leading-8 text-zinc-400">
+          <p className="mx-auto mt-4 max-w-3xl text-base leading-7 text-zinc-400 md:text-lg">
             {t("paragraph1")}
           </p>
 
-          <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-zinc-400">
+          <p className="mx-auto mt-3 max-w-3xl text-base leading-7 text-zinc-400 md:text-lg">
             {t("paragraph2")}
           </p>
 
-          <div className="mx-auto mt-10 h-1 w-24 rounded-full bg-gradient-to-r from-violet-500 to-purple-300" />
+          <div className="mx-auto mt-6 h-1 w-20 rounded-full bg-gradient-to-r from-violet-500 to-purple-300" />
         </div>
 
-        <div className="mt-20 grid gap-12 lg:grid-cols-2">
+        <div className="mt-10 grid gap-8 lg:grid-cols-2">
 
           {/* LEFT */}
 
-          <div className="rounded-3xl border border-white/10 bg-zinc-900 p-10 shadow-xl">
+          <div className="rounded-2xl border border-white/10 bg-zinc-900 p-6 shadow-xl md:p-7">
 
             <div className="flex flex-col items-center text-center">
 
               <Image
                 src="/images/lavender-oyugi.png"
                 alt="Lavender Oyugi"
-                width={160}
-                height={160}
+                width={120}
+                height={120}
                 className="rounded-full border-4 border-violet-500 object-cover shadow-lg"
               />
 
-              <h3 className="mt-6 text-3xl font-bold">
+              <h3 className="mt-4 text-2xl font-bold">
                 Lavender Oyugi
               </h3>
 
@@ -151,19 +151,19 @@ export default function ContactSection() {
 
             </div>
 
-            <h4 className="mt-10 text-2xl font-bold">
+            <h4 className="mt-6 text-xl font-bold">
               {t("whyTitle")}
             </h4>
 
-            <p className="mt-6 leading-8 text-zinc-400">
+            <p className="mt-3 leading-7 text-zinc-400">
               {t("whyDescription")}
             </p>
 
-            <h4 className="mt-10 text-xl font-semibold text-violet-400">
+            <h4 className="mt-6 text-lg font-semibold text-violet-400">
               {t("explore")}
             </h4>
 
-            <div className="mt-6 space-y-4">
+            <div className="mt-4 space-y-3">
 
               {socialLinks.map((link) => (
 
@@ -172,7 +172,7 @@ export default function ContactSection() {
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between rounded-2xl border border-white/10 bg-zinc-800 p-4 transition-all duration-300 hover:border-violet-500 hover:bg-zinc-700"
+                  className="flex items-center justify-between rounded-xl border border-white/10 bg-zinc-800 p-3 transition-all duration-300 hover:border-violet-500 hover:bg-zinc-700"
                 >
 
                   <div className="flex items-center gap-4">
@@ -209,21 +209,21 @@ export default function ContactSection() {
 
           <div className="rounded-3xl border border-white/10 bg-zinc-900 p-10 shadow-xl">
 
-            <h3 className="text-3xl font-bold">
+            <h3 className="text-2xl font-bold">
               {t("sendMessage")}
             </h3>
 
-            <p className="mt-4 text-zinc-400">
+            <p className="mt-3 text-zinc-400">
               {t("contactText")}
             </p>
 
-            <div className="mt-8 space-y-3 text-sm text-zinc-300">
+            <div className="mt-5 space-y-2 text-sm text-zinc-300">
               <p>📧 lavenderoyugi@gmail.com</p>
               <p>📍 Saint-Nazaire, France</p>
               <p>🌍 English • French • Swahili</p>
             </div>
 
-            <div className="mt-10 space-y-5">
+            <div className="mt-6 space-y-3">
 
               <input          
   disabled={loading}
@@ -269,7 +269,7 @@ export default function ContactSection() {
 
               <textarea
                 disabled={loading}
-                rows={6}
+                rows={5}
                 placeholder={t("message")}
                 value={form.message}
                 onChange={(e) =>
@@ -284,7 +284,7 @@ export default function ContactSection() {
               <button
                 onClick={sendEmail}
                 disabled={loading}
-                className="w-full rounded-xl bg-violet-600 px-6 py-4 font-semibold transition hover:bg-violet-500 disabled:opacity-50"
+                className="w-full rounded-xl bg-violet-600 px-6 py-3 font-semibold transition hover:bg-violet-500 disabled:opacity-50"
               >
                 {loading ? "⏳ Sending your message..." : t("send")}
               </button>
