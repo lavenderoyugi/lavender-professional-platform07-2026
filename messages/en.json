@@ -46,7 +46,8 @@
     "viewAllJourney": "View All Journey",
     "completeJourney": "Complete journey",
     "selectedCategory": "Selected category",
-    "backToCategories": "Back to categories"
+    "backToCategories": "Back to categories",
+    "moreCategoriesLabel": "More areas to explore"
   },
   "navigation": {
     "home": "Home",
