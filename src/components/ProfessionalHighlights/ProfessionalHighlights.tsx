@@ -20,26 +20,26 @@ export default function ProfessionalHighlights() {
   const t = useTranslations("highlights");
 
   const renderGroup = (title: string, description: string, projects: ProjectItem[], badge: string) => (
-    <div className="mb-10 last:mb-0">
-      <div className="mb-5 max-w-3xl">
+    <div className="mb-7 last:mb-0">
+      <div className="mb-3 max-w-3xl">
         <h3 className="text-xl font-bold text-white md:text-2xl">{title}</h3>
         <p className="mt-1.5 text-sm leading-6 text-zinc-500">{description}</p>
       </div>
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
         {projects.map((project, index) => (
-          <article key={project.key} className="group flex h-full flex-col rounded-2xl border border-zinc-800 bg-zinc-950/80 p-5 transition duration-300 hover:border-violet-500/60">
+          <article key={project.key} className="group flex h-full flex-col rounded-xl border border-zinc-800 bg-zinc-950/80 p-4 transition duration-300 hover:border-violet-500/60">
             <div className="flex items-center justify-between gap-3">
               <span className="text-xs font-bold tracking-[0.22em] text-violet-400">{String(index + 1).padStart(2, "0")}</span>
               <span className="rounded-full border border-zinc-800 px-2.5 py-1 text-[10px] uppercase tracking-wider text-zinc-500">{badge}</span>
             </div>
-            <h4 className="mt-4 line-clamp-2 min-h-[3.5rem] text-lg font-bold leading-snug text-white">{t(project.key + ".title")}</h4>
-            <p className="mt-2 line-clamp-3 min-h-[4.5rem] text-sm leading-6 text-zinc-400">{t(project.key + ".description")}</p>
-            <div className="mt-4 flex flex-wrap gap-1.5">
+            <h4 className="mt-3 line-clamp-2 min-h-[3rem] text-base font-bold leading-snug text-white md:text-lg">{t(project.key + ".title")}</h4>
+            <p className="mt-2 line-clamp-3 min-h-[3.75rem] text-sm leading-5 text-zinc-400">{t(project.key + ".description")}</p>
+            <div className="mt-3 flex flex-wrap gap-1.5">
               {project.technologies.map(technology => (
                 <span key={technology} className="rounded-full border border-zinc-800 bg-zinc-900 px-2.5 py-1 text-[11px] text-zinc-300">{technology}</span>
               ))}
             </div>
-            <Link href={"/projects/" + project.slug} className="mt-5 inline-flex text-sm font-semibold text-violet-400 transition hover:text-violet-300">
+            <Link href={"/projects/" + project.slug} className="mt-4 inline-flex text-sm font-semibold text-violet-400 transition hover:text-violet-300">
               {t("viewCaseStudy")} →
             </Link>
           </article>
@@ -49,16 +49,16 @@ export default function ProfessionalHighlights() {
   );
 
   return (
-    <section id="portfolio" className="w-full bg-black py-16 md:py-20">
+    <section id="portfolio" className="w-full bg-black py-10 md:py-14">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="mb-10 max-w-3xl">
+        <div className="mb-7 max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-violet-400 md:text-sm">{t("label")}</p>
           <h2 className="mt-3 text-3xl font-bold text-white md:text-4xl">{t("heading")}</h2>
           <p className="mt-3 text-base leading-7 text-gray-400 md:text-lg">{t("subheading")}</p>
         </div>
         {renderGroup(t("dataGroupTitle"), t("dataGroupDescription"), dataProjects, t("caseStudy"))}
         {renderGroup(t("personalGroupTitle"), t("personalGroupDescription"), personalProjects, t("personalProject"))}
-        <div className="mt-8 rounded-xl border border-violet-500/15 bg-violet-500/5 px-5 py-4">
+        <div className="mt-6 rounded-xl border border-violet-500/15 bg-violet-500/5 px-5 py-4">
           <p className="text-sm leading-6 text-zinc-400">{t("aiDisclosure")}</p>
         </div>
       </div>
