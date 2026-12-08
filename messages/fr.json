@@ -46,7 +46,8 @@
     "viewAllJourney": "Voir tout mon parcours",
     "completeJourney": "Parcours complet",
     "selectedCategory": "Catégorie sélectionnée",
-    "backToCategories": "Retour aux catégories"
+    "backToCategories": "Retour aux catégories",
+    "moreCategoriesLabel": "Autres domaines à découvrir"
   },
   "highlights": {
     "label": "PROJETS SÉLECTIONNÉS",
