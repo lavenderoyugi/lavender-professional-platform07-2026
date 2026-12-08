@@ -2,53 +2,30 @@
 
 import { useTranslations } from "next-intl";
 
-const services = [
-  { key: "reporting", icon: "📊" },
-  { key: "data", icon: "🔎" },
-  { key: "operations", icon: "⚙️" },
-  { key: "digital", icon: "💻" },
-];
+const services = ["reporting", "data", "operations", "digital"];
 
 export default function OpportunitySection() {
   const t = useTranslations("opportunities");
 
   return (
-    <section className="bg-zinc-950 px-6 py-20 text-white md:px-12 lg:px-24">
+    <section className="bg-zinc-950 px-6 py-16 text-white md:px-12 md:py-20 lg:px-24">
       <div className="mx-auto max-w-7xl">
         <div className="max-w-3xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.35em] text-violet-400">
-            {t("label")}
-          </p>
-          <h2 className="mt-4 text-4xl font-extrabold tracking-tight md:text-5xl">
-            {t("heading")}
-          </h2>
-          <p className="mt-6 text-lg leading-8 text-zinc-400">
-            {t("intro")}
-          </p>
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-violet-400 md:text-sm">{t("label")}</p>
+          <h2 className="mt-3 text-3xl font-extrabold tracking-tight md:text-4xl">{t("heading")}</h2>
+          <p className="mt-4 text-base leading-7 text-zinc-400 md:text-lg">{t("intro")}</p>
         </div>
-
-        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {services.map((service) => (
-            <article
-              key={service.key}
-              className="rounded-3xl border border-white/10 bg-black/40 p-6 transition hover:border-violet-500/50"
-            >
-              <div className="text-3xl">{service.icon}</div>
-              <h3 className="mt-5 text-xl font-bold">{t(`${service.key}.title`)}</h3>
-              <p className="mt-3 text-sm leading-7 text-zinc-400">
-                {t(`${service.key}.description`)}
-              </p>
+        <div className="mt-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          {services.map((service, index) => (
+            <article key={service} className="rounded-2xl border border-white/10 bg-black/40 p-5 transition hover:border-violet-500/50">
+              <p className="text-xs font-bold tracking-[0.22em] text-violet-400">{String(index + 1).padStart(2, "0")}</p>
+              <h3 className="mt-3 text-lg font-bold">{t(service + ".title")}</h3>
+              <p className="mt-2 line-clamp-3 text-sm leading-6 text-zinc-400">{t(service + ".description")}</p>
             </article>
           ))}
         </div>
-
-        <div className="mt-10 text-center">
-          <a
-            href="#contact"
-            className="inline-flex rounded-full bg-violet-600 px-7 py-3.5 font-semibold text-white transition hover:bg-violet-500"
-          >
-            {t("cta")}
-          </a>
+        <div className="mt-8 text-center">
+          <a href="#contact" className="inline-flex rounded-full bg-violet-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-violet-500">{t("cta")}</a>
         </div>
       </div>
     </section>

@@ -34,58 +34,74 @@ export default function CareerCard({
   const [open, setOpen] = useState(defaultOpen);
 
   return (
-    <article className="rounded-3xl border border-violet-500/20 bg-zinc-900 shadow-lg transition-all duration-300 hover:border-violet-400/60">
+    <article className="rounded-2xl border border-violet-500/20 bg-zinc-900 shadow-lg transition-all duration-300 hover:border-violet-400/60 md:rounded-3xl">
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
-        className="flex w-full items-center justify-between gap-6 p-6 text-left md:p-7"
+        className="flex w-full items-center justify-between gap-4 p-5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-violet-400 md:gap-6 md:p-6"
       >
         <div className="min-w-0">
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-violet-400">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-violet-400 md:text-sm">
             {year}
           </p>
-          <h3 className="mt-2 text-2xl font-bold text-white md:text-3xl">
+          <h3 className="mt-2 text-xl font-bold leading-snug text-white md:text-2xl">
             {title}
           </h3>
-          <p className="mt-2 text-sm text-gray-400 md:text-base">
-            {company} • {location}
+          <p className="mt-1.5 text-sm text-gray-400 md:text-base">
+            {company} <span aria-hidden="true">·</span> {location}
           </p>
         </div>
 
         <span
           aria-hidden="true"
-          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-violet-400/30 text-xl text-violet-300 transition-transform duration-300 ${open ? "rotate-180" : ""}`}
+          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-violet-400/30 text-violet-300 transition-all duration-300 md:h-10 md:w-10 ${open ? "rotate-180 border-violet-400/60 bg-violet-500/10" : "hover:border-violet-400/60"}`}
         >
-          ↓
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            className="h-4 w-4"
+            aria-hidden="true"
+          >
+            <path
+              d="m6 9 6 6 6-6"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
         </span>
       </button>
 
       <div
-        className={`${open ? "block" : "hidden"} border-t border-white/10 px-6 pb-7 pt-7 md:px-7`}
+        className={`${open ? "block" : "hidden"} border-t border-white/10 px-5 pb-6 pt-6 md:px-7 md:pb-7`}
       >
-        <p className="leading-8 text-gray-300">{summary}</p>
+        <p className="leading-7 text-gray-300 md:leading-8">{summary}</p>
 
-        <div className="mt-9">
-          <h4 className="mb-4 text-lg font-semibold text-violet-300">
+        <div className="mt-7">
+          <h4 className="mb-3 text-base font-semibold text-violet-300 md:text-lg">
             {t("responsibilities")}
           </h4>
-          <ul className="space-y-3 text-gray-300">
+          <ul className="space-y-2.5 text-gray-300">
             {responsibilities.map((item, index) => (
-              <li key={index}>• {item}</li>
+              <li key={index} className="leading-7">
+                <span aria-hidden="true" className="mr-2 text-violet-400">—</span>
+                {item}
+              </li>
             ))}
           </ul>
         </div>
 
-        <div className="mt-9">
-          <h4 className="mb-4 text-lg font-semibold text-violet-300">
+        <div className="mt-7">
+          <h4 className="mb-3 text-base font-semibold text-violet-300 md:text-lg">
             {t("skills")}
           </h4>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-2.5">
             {skills.map((skill, index) => (
               <span
                 key={index}
-                className="rounded-full bg-violet-600/20 px-4 py-2 text-sm font-medium text-violet-200"
+                className="rounded-full bg-violet-600/20 px-3.5 py-1.5 text-sm font-medium text-violet-200"
               >
                 {skill}
               </span>
@@ -93,26 +109,26 @@ export default function CareerCard({
           </div>
         </div>
 
-        <div className="mt-9 rounded-2xl border border-violet-500/20 bg-black/30 p-6">
-          <h4 className="text-lg font-semibold text-violet-300">
+        <div className="mt-7 rounded-2xl border border-violet-500/20 bg-black/30 p-5 md:p-6">
+          <h4 className="text-base font-semibold text-violet-300 md:text-lg">
             {t("achievement")}
           </h4>
-          <p className="mt-3 leading-8 text-gray-300">{achievement}</p>
+          <p className="mt-2.5 leading-7 text-gray-300 md:leading-8">{achievement}</p>
         </div>
 
-        <div className="mt-6 rounded-2xl border border-white/10 bg-black/30 p-6">
-          <h4 className="text-lg font-semibold text-violet-300">
+        <div className="mt-5 rounded-2xl border border-white/10 bg-black/30 p-5 md:p-6">
+          <h4 className="text-base font-semibold text-violet-300 md:text-lg">
             {t("impact")}
           </h4>
-          <p className="mt-3 leading-8 text-gray-300">{impact}</p>
+          <p className="mt-2.5 leading-7 text-gray-300 md:leading-8">{impact}</p>
         </div>
 
         {reflection && (
-          <div className="relative mt-8 overflow-hidden rounded-3xl border border-violet-500/20 bg-gradient-to-br from-violet-600/10 via-zinc-900 to-black p-7">
-            <p className="text-xs font-bold uppercase tracking-[0.35em] text-violet-400">
+          <div className="relative mt-6 overflow-hidden rounded-2xl border border-violet-500/20 bg-gradient-to-br from-violet-600/10 via-zinc-900 to-black p-5 md:mt-7 md:rounded-3xl md:p-7">
+            <p className="text-xs font-bold uppercase tracking-[0.3em] text-violet-400">
               {t("reflection")}
             </p>
-            <blockquote className="mt-4 max-w-3xl text-xl italic leading-9 text-white">
+            <blockquote className="mt-3 max-w-3xl text-lg italic leading-8 text-white md:mt-4 md:text-xl md:leading-9">
               {reflection}
             </blockquote>
           </div>
